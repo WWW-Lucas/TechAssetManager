@@ -1,0 +1,40 @@
+﻿@model IEnumerable<TechAssetManager.Models.Categoria>
+@{
+    ViewData["Title"] = "Gestão de Categorias";
+}
+
+<h1>@ViewData["Title"]</h1>
+<br />
+<p>
+    <a asp-action="CreateCategoria" class="btn btn-primary">Adicionar Nova Categoria</a>
+
+    <div class="Container">
+
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Nome</th>
+                    <th>Descrição</th>
+                    <th>Ações</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Id</td>
+                        <td>@item.Nome</td>
+                        <td>@item.Descricao</td>
+                        <td>
+                            <a asp-action="EditCategoria" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Editar</a>
+                            <a asp-action="DeleteCategoria" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Apagar</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+
+    </div>
